@@ -1,0 +1,27 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Tag matches the manifest version
+        run: |
+          v=$(node -p "require('./boardpond-plugin.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || (echo "::error::Tag ${GITHUB_REF_NAME} but manifest says $v" && exit 1)
+      - name: GitHub release (Boardpond installs the latest release tag)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" boardpond-plugin.json dist/plugin.js --generate-notes

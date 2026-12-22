@@ -1,0 +1,10 @@
+{
+  "id": "google-sync",
+  "name": "Google Drive Sync",
+  "version": "0.1.0",
+  "description": "Sign in with Google and back up / sync your boards to your own Google Drive (hidden app folder).",
+  "author": "Boardpond",
+  "icon": "☁️",
+  "main": "dist/plugin.js",
+  "apiVersion": 1
+}

@@ -1,0 +1,19 @@
+name: Check plugin
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      # Boardpond installs the committed dist/ file, so it must match the source.
+      - name: dist/ is committed and up to date
+        run: git diff --exit-code -- dist || (echo "::error::Run npm run build and commit dist/" && exit 1)

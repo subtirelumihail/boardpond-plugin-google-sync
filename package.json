@@ -1,0 +1,17 @@
+{
+  "name": "boardpond-plugin-google-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sync Boardpond to Google Drive",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --target=es2022 --outfile=dist/plugin.js",
+    "dev": "esbuild src/main.ts --bundle --format=esm --target=es2022 --outfile=dist/plugin.js --watch",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run build && node scripts/check-manifest.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "~5.9.0"
+  }
+}
